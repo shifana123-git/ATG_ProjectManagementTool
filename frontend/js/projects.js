@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = window.VELORA_CONFIG.API_BASE_URL;
 
 const token = localStorage.getItem("token");
 const $ = id => document.getElementById(id);
@@ -834,7 +834,7 @@ function initializeProjectSocket() {
         return;
     }
 
-    projectSocket = io("http://localhost:5000", {
+    projectSocket = io(window.VELORA_CONFIG.SOCKET_URL, {
         auth: {
             token: token
         },

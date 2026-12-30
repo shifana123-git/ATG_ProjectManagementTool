@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = window.VELORA_CONFIG.API_BASE_URL;
 
 const $ = (id) => document.getElementById(id);
 

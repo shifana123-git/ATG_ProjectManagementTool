@@ -1,5 +1,5 @@
 
-const API_URL = "http://localhost:5000/api";
+const API_URL = window.VELORA_CONFIG.API_BASE_URL;
 
 let workspaces = [];
 let projects = [];
@@ -1126,7 +1126,7 @@ function initializeSocket() {
         return;
     }
 
-    socket = io("http://localhost:5000", {
+    socket = io(window.VELORA_CONFIG.SOCKET_URL, {
         auth: {
             token: token
         },

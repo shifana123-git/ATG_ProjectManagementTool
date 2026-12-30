@@ -4,7 +4,7 @@ const submitButton = form.querySelector("button[type='submit']");
 const mode = form.dataset.mode;
 const originalLabel = submitButton.textContent;
 
-const API_URL = "http://localhost:5000/api/auth";
+const API_URL = window.VELORA_CONFIG.AUTH_API_URL;
 
 form.addEventListener("submit", async (event) => {
     event.preventDefault();
