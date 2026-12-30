@@ -1,0 +1,569 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Manage your VELORA team and workspace members.">
+
+    <title>Team | VELORA</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/workspaces.css">
+    <link rel="stylesheet" href="css/team.css">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Team JavaScript -->
+    <script src="js/team.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- =====================================
+         SIDEBAR - SAME AS DASHBOARD
+    ====================================== -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">V</div>
+            <span>VELORA</span>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <!-- Dashboard -->
+            <a class="nav-item" href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <!-- Workspaces -->
+            <a class="nav-item" href="workspaces.html">
+                <i data-lucide="layers"></i>
+                <span>Workspaces</span>
+            </a>
+
+            <!-- Projects -->
+            <a class="nav-item" href="projects.html">
+                <i data-lucide="folder-kanban"></i>
+                <span>Projects</span>
+            </a>
+
+            <!-- My Tasks -->
+            <a class="nav-item" href="tasks.html">
+                <i data-lucide="list-checks"></i>
+                <span>My Tasks</span>
+            </a>
+
+            <!-- Team - ACTIVE PAGE -->
+            <a class="nav-item active" href="team.html">
+                <i data-lucide="users"></i>
+                <span>Team</span>
+            </a>
+
+        </nav>
+
+        <!-- Sidebar Footer -->
+        <div class="sidebar-bottom">
+
+            <span class="tagline">
+                Work beautifully.<br>
+                Achieve more.
+            </span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- =====================================
+         MAIN CONTENT
+    ====================================== -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button
+                    type="button"
+                    class="icon-btn"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                    <i data-lucide="menu"></i>
+
+                </button>
+
+                <span class="breadcrumb">
+                    Workspace / Team
+                </span>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="avatar" id="userAvatar">
+                    U
+                </div>
+
+                <span id="userName">
+                    Loading...
+                </span>
+
+                <button
+                    type="button"
+                    class="btn btn-secondary"
+                    id="logoutBtn">
+
+                    Logout
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- =====================================
+             TEAM PAGE CONTENT
+        ====================================== -->
+
+        <section class="team-body">
+
+
+            <!-- PAGE HEADING -->
+
+            <div class="team-heading">
+
+                <div class="team-heading-text">
+
+                    <span class="team-eyebrow">
+                        COLLABORATION &amp; MANAGEMENT
+                    </span>
+
+                    <h1>Team</h1>
+
+                    <p>
+                        Manage your workspace members and collaborate together.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="team-primary-btn"
+                    id="openAddMember"
+                    disabled>
+
+                    <i data-lucide="user-plus"></i>
+
+                    <span>Add Member</span>
+
+                </button>
+
+            </div>
+
+
+            <!-- =====================================
+                 WORKSPACE SELECTOR
+            ====================================== -->
+
+            <section class="team-workspace-card">
+
+                <div class="workspace-card-heading">
+
+                    <div class="workspace-card-icon">
+                        <i data-lucide="building-2"></i>
+                    </div>
+
+                    <div>
+                        <h2>Select Workspace</h2>
+
+                        <p>
+                            Choose a workspace to manage its team members.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <label for="workspaceSelect">
+                    Workspace
+                </label>
+
+                <select id="workspaceSelect" disabled>
+
+                    <option value="">
+                        Loading workspaces...
+                    </option>
+
+                </select>
+
+
+                <p
+                    class="workspace-description"
+                    id="workspaceDescription">
+
+                    Select a workspace to see its members.
+
+                </p>
+
+            </section>
+
+
+            <!-- =====================================
+                 TEAM STATISTICS
+            ====================================== -->
+
+            <section class="team-stats">
+
+
+                <!-- Total Members -->
+
+                <article class="team-stat-card">
+
+                    <div class="team-stat-top">
+
+                        <span>Total Members</span>
+
+                        <span class="team-stat-icon">
+                            <i data-lucide="users"></i>
+                        </span>
+
+                    </div>
+
+                    <h2 id="totalMembers">0</h2>
+
+                    <p>People in this workspace</p>
+
+                </article>
+
+
+                <!-- Owners -->
+
+                <article class="team-stat-card">
+
+                    <div class="team-stat-top">
+
+                        <span>Owners</span>
+
+                        <span class="team-stat-icon">
+                            <i data-lucide="crown"></i>
+                        </span>
+
+                    </div>
+
+                    <h2 id="ownerCount">0</h2>
+
+                    <p>Workspace owners</p>
+
+                </article>
+
+
+                <!-- Admins -->
+
+                <article class="team-stat-card">
+
+                    <div class="team-stat-top">
+
+                        <span>Admins</span>
+
+                        <span class="team-stat-icon">
+                            <i data-lucide="shield-check"></i>
+                        </span>
+
+                    </div>
+
+                    <h2 id="adminCount">0</h2>
+
+                    <p>Workspace administrators</p>
+
+                </article>
+
+
+                <!-- Members -->
+
+                <article class="team-stat-card">
+
+                    <div class="team-stat-top">
+
+                        <span>Members</span>
+
+                        <span class="team-stat-icon">
+                            <i data-lucide="user-round"></i>
+                        </span>
+
+                    </div>
+
+                    <h2 id="memberCount">0</h2>
+
+                    <p>Regular team members</p>
+
+                </article>
+
+            </section>
+
+
+            <!-- =====================================
+                 WORKSPACE MEMBERS
+            ====================================== -->
+
+            <section class="team-members-panel">
+
+
+                <!-- Panel Header -->
+
+                <div class="team-panel-header">
+
+                    <div>
+
+                        <h2>Workspace Members</h2>
+
+                        <p>
+                            View and manage everyone in your workspace.
+                        </p>
+
+                    </div>
+
+
+                    <span
+                        class="team-member-badge"
+                        id="memberBadge">
+
+                        0
+
+                    </span>
+
+                </div>
+
+
+                <!-- Search -->
+
+                <div class="team-search-wrapper">
+
+                    <i data-lucide="search"></i>
+
+                    <input
+                        type="search"
+                        id="memberSearch"
+                        placeholder="Search members by name or email..."
+                        autocomplete="off"
+                        disabled>
+
+                </div>
+
+
+                <!-- Members Container -->
+
+                <div
+                    class="members-container"
+                    id="membersContainer">
+
+                    <div class="team-loading">
+                        Loading team members...
+                    </div>
+
+                </div>
+
+            </section>
+
+
+        </section>
+
+
+    </main>
+
+
+    <!-- =====================================
+         ADD MEMBER MODAL
+    ====================================== -->
+
+    <div
+        class="team-modal"
+        id="addMemberModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="addMemberTitle"
+        aria-hidden="true">
+
+
+        <div class="team-modal-content">
+
+
+            <!-- Modal Header -->
+
+            <div class="team-modal-header">
+
+                <div class="team-modal-icon">
+                    <i data-lucide="user-plus"></i>
+                </div>
+
+
+                <button
+                    type="button"
+                    class="team-modal-close"
+                    id="closeAddMember"
+                    aria-label="Close modal">
+
+                    <i data-lucide="x"></i>
+
+                </button>
+
+            </div>
+
+
+            <h2 id="addMemberTitle">
+                Add Team Member
+            </h2>
+
+
+            <p class="team-modal-description">
+                Add an existing VELORA user to your workspace.
+            </p>
+
+
+            <!-- Add Member Form -->
+
+            <form id="addMemberForm">
+
+
+                <!-- Email -->
+
+                <div class="team-form-group">
+
+                    <label for="memberEmail">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="memberEmail"
+                        name="email"
+                        placeholder="name@example.com"
+                        autocomplete="email"
+                        required>
+
+                    <small>
+                        The user must already have a VELORA account.
+                    </small>
+
+                </div>
+
+
+                <!-- Role -->
+
+                <div class="team-form-group">
+
+                    <label for="memberRole">
+                        Workspace Role
+                    </label>
+
+                    <select
+                        id="memberRole"
+                        name="role"
+                        required>
+
+                        <option value="Member">
+                            Member
+                        </option>
+
+                        <option value="Admin">
+                            Admin
+                        </option>
+
+                    </select>
+
+                    <small>
+                        Only the Owner can assign the Admin role.
+                    </small>
+
+                </div>
+
+
+                <!-- Error Message -->
+
+                <p
+                    class="team-form-error"
+                    id="memberError"
+                    role="alert">
+                </p>
+
+
+                <!-- Modal Actions -->
+
+                <div class="team-modal-actions">
+
+
+                    <button
+                        type="button"
+                        class="team-secondary-btn"
+                        id="cancelAddMember">
+
+                        Cancel
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="team-primary-btn"
+                        id="addMemberButton">
+
+                        <i data-lucide="user-plus"></i>
+
+                        <span>Add Member</span>
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         TOAST NOTIFICATION
+    ====================================== -->
+
+    <div
+        class="team-toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- Initialize Icons -->
+
+    <script>
+        if (window.lucide) {
+            window.lucide.createIcons();
+        }
+    </script>
+
+
+</div>
+
+</body>
+</html>
+```

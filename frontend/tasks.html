@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Tasks | VELORA</title>
+<link rel="stylesheet" href="css/design-system.css">
+<link rel="stylesheet" href="css/projects.css">
+<link rel="stylesheet" href="css/tasks.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="http://localhost:5000/socket.io/socket.io.js" defer></script>
+    <script src="js/tasks.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">V</div>
+            <span>VELORA</span>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a class="nav-item" href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a class="nav-item" href="workspaces.html">
+                <i data-lucide="layers"></i>
+                Workspaces
+            </a>
+
+            <a class="nav-item" href="projects.html">
+                <i data-lucide="folder-kanban"></i>
+                Projects
+            </a>
+
+            <a class="nav-item active" href="tasks.html">
+                <i data-lucide="list-checks"></i>
+                My Tasks
+            </a>
+
+           <a class="nav-item" href="team.html">
+    <i data-lucide="users"></i>
+    <span>Team</span>
+</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="tagline">
+                Work beautifully.<br>
+                Achieve more.
+            </span>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <!-- Topbar -->
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle" id="menuToggle"
+                        aria-label="Toggle navigation">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <span class="breadcrumb">
+                    VELORA / My Tasks
+                </span>
+
+            </div>
+
+                          <!-- Notifications -->
+            <div class="notification-wrapper" id="notificationWrapper">
+
+                <button
+                    class="notification-bell"
+                    id="notificationBell"
+                    type="button"
+                    aria-label="Notifications"
+                    aria-expanded="false"
+                >
+                    <i data-lucide="bell"></i>
+                    <span class="notification-badge" id="notificationBadge" hidden>
+                        0
+                    </span>
+                </button>
+
+                <div class="notification-dropdown" id="notificationDropdown" hidden>
+
+                    <div class="notification-header">
+                        <h3>Notifications</h3>
+
+                        <button
+                            type="button"
+                            class="mark-all-read-btn"
+                            id="markAllNotificationsBtn"
+                        >
+                            Mark all as read
+                        </button>
+                    </div>
+
+                    <div
+                        class="notification-list"
+                        id="notificationsList"
+                        aria-live="polite"
+                    >
+                        <p class="notification-empty">
+                            Loading notifications...
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+            <!-- End Notifications -->
+
+            <div class="profile">
+            <div class="profile">
+
+                <div class="avatar" id="userAvatar">V</div>
+
+                <span id="userName">My account</span>
+
+                <button class="btn btn-secondary" id="logoutBtn">
+                    Logout
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- Tasks Page -->
+        <section class="tasks-body">
+
+            <!-- Page Heading -->
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        FOCUS. EXECUTE. COMPLETE.
+                    </p>
+
+                    <h1>My Tasks</h1>
+
+                    <p class="muted">
+                        Stay organized and keep track of everything
+                        you need to accomplish.
+                    </p>
+                </div>
+
+                <button class="btn btn-primary" id="openTaskModal">
+                    <i data-lucide="plus"></i>
+                    Create Task
+                </button>
+
+            </div>
+
+            <!-- Workspace Selector -->
+            <section class="workspace-selector card">
+
+                <div>
+                    <label for="workspaceSelect">
+                        Select Workspace
+                    </label>
+
+                    <p class="muted">
+                        Choose a workspace to manage its tasks.
+                    </p>
+                </div>
+
+                <select id="workspaceSelect">
+                    <option value="">Loading workspaces...</option>
+                </select>
+
+            </section>
+
+            <!-- Task Statistics -->
+            <section class="task-stats">
+
+                <article class="stat-card">
+                    <div class="stat-icon total-icon">
+                        <i data-lucide="list-todo"></i>
+                    </div>
+
+                    <div>
+                        <p>Total Tasks</p>
+                        <h2 id="totalTasks">0</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon todo-icon">
+                        <i data-lucide="clock"></i>
+                    </div>
+
+                    <div>
+                        <p>To Do</p>
+                        <h2 id="todoTasks">0</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon progress-icon">
+                        <i data-lucide="loader-circle"></i>
+                    </div>
+
+                    <div>
+                        <p>In Progress</p>
+                        <h2 id="progressTasks">0</h2>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon completed-icon">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed</p>
+                        <h2 id="completedTasks">0</h2>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- Task Toolbar -->
+            <section class="task-toolbar">
+
+                <div>
+                    <h2>Task Overview</h2>
+
+                    <span class="muted" id="taskCount">
+                        0 tasks
+                    </span>
+                </div>
+
+                <div class="task-filters">
+
+                    <div class="search-box">
+                        <i data-lucide="search"></i>
+
+                        <input
+                            type="search"
+                            id="taskSearch"
+                            placeholder="Search tasks..."
+                        >
+                    </div>
+
+                    <select id="statusFilter">
+                        <option value="All">All Status</option>
+                        <option value="To Do">To Do</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+
+                    <select id="priorityFilter">
+                        <option value="All">All Priorities</option>
+                        <option value="Urgent">Urgent</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+
+                </div>
+
+            </section>
+
+            <!-- Tasks Table -->
+            <section class="task-table-card">
+
+                <div class="task-table-wrapper">
+
+                    <table class="task-table">
+
+                        <thead>
+                            <tr>
+                                <th>Task</th>
+                                <th>Project</th>
+                                <th>Priority</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Assignee</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="taskTableBody">
+
+                            <tr>
+                                <td colspan="7" class="table-empty">
+                                    Select a workspace to load tasks.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- Create / Edit Task Modal -->
+
+<dialog id="taskModal" class="modal">
+
+    <form id="taskForm">
+
+        <div class="modal-header">
+
+            <div>
+                <p class="eyebrow">TASK DETAILS</p>
+                <h2 id="taskModalTitle">Create Task</h2>
+            </div>
+
+            <button
+                type="button"
+                class="icon-btn"
+                id="closeTaskModal"
+                aria-label="Close"
+            >
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="taskTitle">Task Title</label>
+
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="e.g. Design homepage"
+                maxlength="150"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="taskDescription">Description</label>
+
+            <textarea
+                id="taskDescription"
+                placeholder="Describe what needs to be done..."
+                rows="4"
+            ></textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="taskProject">Project</label>
+
+            <select id="taskProject" required>
+                <option value="">Select a project</option>
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="taskAssignee">Assign To</label>
+
+            <select id="taskAssignee">
+                <option value="">Unassigned</option>
+            </select>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label for="taskPriority">Priority</label>
+
+                <select id="taskPriority">
+
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                    <option value="Urgent">Urgent</option>
+
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="taskStatus">Status</label>
+
+                <select id="taskStatus">
+
+                    <option value="To Do">To Do</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="taskDueDate">Due Date</label>
+
+            <input type="date" id="taskDueDate">
+
+        </div>
+
+        <p id="taskFormError" class="form-error"
+           role="alert"></p>
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="btn btn-secondary"
+                id="cancelTaskModal"
+            >
+                Cancel
+            </button>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+                id="saveTaskBtn"
+            >
+                Create Task
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+<dialog id="taskDetailsModal" class="modal">
+    <div class="modal-header">
+        <div>
+            <p class="eyebrow">TASK DISCUSSION</p>
+            <h2 id="detailsTaskTitle">Task Details</h2>
+        </div>
+
+        <button
+            type="button"
+            class="icon-btn"
+            id="closeTaskDetailsModal"
+            aria-label="Close"
+        >
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+
+    <div class="task-details-content">
+        <p id="detailsTaskDescription"></p>
+
+        <div class="comments-section">
+            <h3>Comments</h3>
+
+            <div id="taskCommentsList">
+                <p>No comments yet.</p>
+            </div>
+
+            <form id="taskCommentForm">
+                <div class="form-group">
+                    <label for="taskCommentInput">Add a comment</label>
+                    <textarea
+                        id="taskCommentInput"
+                        placeholder="Write your comment..."
+                        rows="3"
+                        maxlength="2000"
+                        required
+                    ></textarea>
+                </div>
+
+                <p id="taskCommentError" class="form-error" role="alert"></p>
+
+                <button type="submit" class="btn btn-primary" id="postCommentBtn">
+                    Post Comment
+                </button>
+            </form>
+        </div>
+    </div>
+</dialog>
+
+
+<!-- Toast -->
+<div id="toast" class="toast" role="status"></div>
+
+</body>
+</html>

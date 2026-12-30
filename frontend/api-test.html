@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELORA API Test</title>
+</head>
+<body>
+
+    <h1>VELORA API Testing</h1>
+
+    <hr>
+
+    <!-- REGISTRATION -->
+    <h2>Registration Test</h2>
+
+    <input id="name" placeholder="Name"><br><br>
+    <input id="email" type="email" placeholder="Email"><br><br>
+    <input id="password" type="password" placeholder="Password"><br><br>
+
+    <button onclick="register()">Register</button>
+
+    <pre id="result"></pre>
+
+    <hr>
+
+    <!-- LOGIN -->
+    <h2>Login Test</h2>
+
+    <input id="loginEmail" type="email" placeholder="Email"><br><br>
+    <input id="loginPassword" type="password" placeholder="Password"><br><br>
+
+    <button onclick="login()">Login</button>
+
+    <pre id="loginResult"></pre>
+
+    <hr>
+
+    <!-- JWT TOKEN -->
+    <h2>Authentication Token</h2>
+
+    <button onclick="showToken()">Show Stored Token</button>
+
+    <pre id="tokenResult"></pre>
+
+    <hr>
+
+    <!-- PROTECTED PROFILE -->
+    <h2>Protected User Profile</h2>
+
+    <button onclick="getProfile()">Get Profile</button>
+
+    <pre id="profileResult"></pre>
+
+    <hr>
+
+    <!-- LOGOUT -->
+    <h2>Logout</h2>
+
+    <button onclick="logout()">Logout</button>
+
+    <pre id="logoutResult"></pre>
+    <hr>
+
+<h2>Update Profile Test</h2>
+
+<input id="newName" placeholder="Enter new name">
+<br><br>
+
+<button onclick="updateProfile()">Update Profile</button>
+
+<pre id="updateProfileResult"></pre>
+<hr>
+
+<h2>Create Workspace Test</h2>
+
+<input id="workspaceName" placeholder="Workspace name">
+<br><br>
+
+<input id="workspaceDescription" placeholder="Description">
+<br><br>
+
+<button onclick="createWorkspace()">Create Workspace</button>
+
+<pre id="workspaceResult"></pre>
+
+<hr>
+
+<h2>My Workspaces</h2>
+
+<button onclick="getMyWorkspaces()">Get My Workspaces</button>
+
+<pre id="myWorkspacesResult"></pre>
+<hr>
+
+<h2>Workspace Details and Edit</h2>
+
+<input id="workspaceId" placeholder="Workspace ID">
+<br><br>
+
+<button onclick="getWorkspaceDetails()">Get Details</button>
+
+<br><br>
+
+<input id="editWorkspaceName" placeholder="New workspace name">
+<br><br>
+
+<input id="editWorkspaceDescription" placeholder="New description">
+<br><br>
+
+<button onclick="editWorkspace()">Update Workspace</button>
+
+<pre id="workspaceDetailsResult"></pre>
+<hr>
+
+<h2>Workspace Member Management</h2>
+
+<input id="memberWorkspaceId" placeholder="Workspace ID">
+<br><br>
+
+<button onclick="listMembers()">List Members</button>
+<br><br>
+
+<input id="memberEmail" type="email" placeholder="Registered user email">
+
+<select id="memberRole">
+    <option value="Member">Member</option>
+    <option value="Admin">Admin</option>
+</select>
+
+<button onclick="addMember()">Add Member</button>
+<br><br>
+
+<input id="memberUserId" placeholder="Member User ID">
+<button onclick="removeMember()">Remove Member</button>
+
+<pre id="memberResult"></pre>
+
+    <script>
+
+        const API_URL = "http://localhost:5000/api";
+
+        // REGISTRATION
+        async function register() {
+            try {
+                const response = await fetch(
+                    `${API_URL}/auth/register`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            name: document.getElementById("name").value,
+                            email: document.getElementById("email").value,
+                            password: document.getElementById("password").value
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                document.getElementById("result").textContent =
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                document.getElementById("result").textContent =
+                    error.message;
+            }
+        }
+
+        // LOGIN
+        async function login() {
+            try {
+                const response = await fetch(
+                    `${API_URL}/auth/login`,
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({
+                            email: document.getElementById("loginEmail").value,
+                            password: document.getElementById("loginPassword").value
+                        })
+                    }
+                );
+
+                const data = await response.json();
+
+                document.getElementById("loginResult").textContent =
+                    JSON.stringify(data, null, 2);
+
+                if (response.ok && data.token) {
+                    localStorage.setItem("token", data.token);
+
+                    document.getElementById("loginResult").textContent +=
+                        "\n\nJWT token stored successfully!";
+                }
+
+            } catch (error) {
+                document.getElementById("loginResult").textContent =
+                    error.message;
+            }
+        }
+
+        // SHOW TOKEN
+        function showToken() {
+            const token = localStorage.getItem("token");
+
+            document.getElementById("tokenResult").textContent =
+                token ? "JWT token is stored." : "No token found.";
+        }
+
+        // GET PROTECTED PROFILE
+        async function getProfile() {
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                document.getElementById("profileResult").textContent =
+                    "Please login first. No token found.";
+
+                return;
+            }
+
+            try {
+                const response = await fetch(
+                    `${API_URL}/users/profile`,
+                    {
+                        method: "GET",
+                        headers: {
+                            "Authorization": `Bearer ${token}`
+                        }
+                    }
+                );
+
+                const data = await response.json();
+
+                document.getElementById("profileResult").textContent =
+                    JSON.stringify(data, null, 2);
+
+            } catch (error) {
+                document.getElementById("profileResult").textContent =
+                    error.message;
+            }
+        }
+
+        // LOGOUT
+        function logout() {
+            localStorage.removeItem("token");
+
+            document.getElementById("logoutResult").textContent =
+                "Logged out successfully. JWT token removed.";
+
+            document.getElementById("tokenResult").textContent =
+                "No token found.";
+        }
+        async function updateProfile() {
+    const token = localStorage.getItem("token");
+    const result = document.getElementById("updateProfileResult");
+
+    if (!token) {
+        result.textContent = "Please login first.";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/users/profile`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    name: document.getElementById("newName").value
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        result.textContent = JSON.stringify(data, null, 2);
+
+    } catch (error) {
+        result.textContent = error.message;
+    }
+}
+async function createWorkspace() {
+    const token = localStorage.getItem("token");
+    const result = document.getElementById("workspaceResult");
+
+    if (!token) {
+        result.textContent = "Please login first.";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/workspaces`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                name: document.getElementById("workspaceName").value,
+                description: document.getElementById("workspaceDescription").value
+            })
+        });
+
+        const data = await response.json();
+        result.textContent = JSON.stringify(data, null, 2);
+
+    } catch (error) {
+        result.textContent = error.message;
+    }
+}
+
+async function getMyWorkspaces() {
+    const token = localStorage.getItem("token");
+    const result = document.getElementById("myWorkspacesResult");
+
+    if (!token) {
+        result.textContent = "Please login first.";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/workspaces`, {
+            method: "GET",
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        });
+
+        const data = await response.json();
+        result.textContent = JSON.stringify(data, null, 2);
+
+    } catch (error) {
+        result.textContent = error.message;
+    }
+}
+async function workspaceRequest(method, body) {
+    const result = document.getElementById("workspaceDetailsResult");
+    const token = localStorage.getItem("token");
+    const id = document.getElementById("workspaceId").value.trim();
+
+    if (!token || !id) {
+        result.textContent = "Login and enter a workspace ID.";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/workspaces/${id}`, {
+            method,
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`
+            },
+            ...(body ? { body: JSON.stringify(body) } : {})
+        });
+
+        const data = await response.json();
+        result.textContent = JSON.stringify(data, null, 2);
+    } catch (error) {
+        result.textContent = error.message;
+    }
+}
+
+function getWorkspaceDetails() {
+    return workspaceRequest("GET");
+}
+
+function editWorkspace() {
+    return workspaceRequest("PUT", {
+        name: document.getElementById("editWorkspaceName").value,
+        description: document.getElementById("editWorkspaceDescription").value
+    });
+}
+async function memberRequest(method, suffix = "", body) {
+    const token = localStorage.getItem("token");
+    const id = document.getElementById("memberWorkspaceId").value.trim();
+    const result = document.getElementById("memberResult");
+
+    if (!token || !id) {
+        result.textContent = "Login and enter a workspace ID.";
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/workspaces/${id}/members${suffix}`,
+            {
+                method,
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: `Bearer ${token}`
+                },
+                ...(body ? { body: JSON.stringify(body) } : {})
+            }
+        );
+
+        const data = await response.json();
+        result.textContent = JSON.stringify(data, null, 2);
+    } catch (error) {
+        result.textContent = error.message;
+    }
+}
+
+function listMembers() {
+    return memberRequest("GET");
+}
+
+function addMember() {
+    return memberRequest("POST", "", {
+        email: document.getElementById("memberEmail").value,
+        role: document.getElementById("memberRole").value
+    });
+}
+
+function removeMember() {
+    const userId = document.getElementById("memberUserId").value.trim();
+
+    if (!userId) {
+        document.getElementById("memberResult").textContent =
+            "Enter the member user ID.";
+        return;
+    }
+
+    return memberRequest("DELETE", `/${userId}`);
+}
+    </script>
+
+</body>
+</html>

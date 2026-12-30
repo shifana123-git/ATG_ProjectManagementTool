@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | VELORA</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/auth.js" defer></script>
+</head>
+<body>
+    <main class="auth-layout">
+        <section class="auth-brand">
+            <div class="auth-logo">
+                <span class="logo-mark">V</span>
+                VELORA
+            </div>
+
+            <div class="brand-message">
+                <p class="auth-eyebrow">PROJECT MANAGEMENT</p>
+                <h1>Work beautifully.<br>Achieve more.</h1>
+                <p>Bring your team, projects and tasks together
+                    in one shared workspace.</p>
+            </div>
+
+            <p class="brand-footer">VELORA · Team Collaboration</p>
+        </section>
+
+        <section class="auth-content">
+            <div class="auth-form-wrap">
+                <div class="mobile-logo">VELORA</div>
+                <p class="auth-eyebrow">WELCOME BACK</p>
+                <h2>Log in to VELORA</h2>
+                <p class="auth-subtitle">Access your workspace and projects.</p>
+
+                <form id="authForm" data-mode="login">
+                    <label for="email">Email address</label>
+                    <input id="email" type="email"
+                        autocomplete="email"
+                        placeholder="you@example.com" required>
+
+                    <label for="password">Password</label>
+                    <input id="password" type="password"
+                        autocomplete="current-password"
+                        placeholder="Enter your password" required>
+
+                    <p id="authError" class="auth-error" role="alert"></p>
+
+                    <button class="btn btn-primary auth-submit"
+                        type="submit">Log in</button>
+                </form>
+
+                <p class="auth-switch">
+                    New to VELORA? <a href="register.html">Create an account</a>
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

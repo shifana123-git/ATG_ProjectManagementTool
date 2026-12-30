@@ -1,0 +1,547 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VELORA | Project API Tester</title>
+
+<style>
+:root {
+    --green: #245C45;
+    --sage: #A8BCA8;
+    --ivory: #F8F8F3;
+    --white: #FFFFFF;
+    --charcoal: #242A26;
+    --muted: #858C86;
+    --border: #E8EBE5;
+    --gold: #C6A56A;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 35px 20px;
+    background: var(--ivory);
+    color: var(--charcoal);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    background: var(--green);
+    color: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    margin: 0 0 8px;
+    letter-spacing: 2px;
+}
+
+header p {
+    margin: 0;
+    color: #dce8dc;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 5px 20px rgba(36,42,38,.04);
+}
+
+h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 14px;
+    background: white;
+    color: var(--charcoal);
+}
+
+textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    padding: 12px 18px;
+    border-radius: 9px;
+    background: var(--green);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 12px 7px 0 0;
+}
+
+button:hover {
+    background: #194632;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: wait;
+}
+
+.secondary {
+    background: #EAF0E9;
+    color: var(--green);
+}
+
+.danger {
+    background: #A83D3D;
+}
+
+.status {
+    padding: 13px;
+    background: #F0F3ED;
+    border-radius: 9px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.success { color: #207044; }
+.error { color: #B33434; }
+
+pre {
+    background: #202923;
+    color: #DCE8DC;
+    padding: 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-word;
+    font-size: 13px;
+    min-height: 60px;
+}
+
+.project-item {
+    border: 1px solid var(--border);
+    padding: 16px;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.project-item strong {
+    color: var(--green);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+@media(max-width:650px) {
+    .grid { grid-template-columns: 1fr; }
+    body { padding: 15px 10px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <h1>VELORA</h1>
+    <p>Project Management · API Testing Dashboard</p>
+</header>
+
+<div class="card">
+    <h2>Connection Status</h2>
+    <div id="connectionStatus" class="status">
+        Checking authentication...
+    </div>
+    <button onclick="checkConnection()">Check Connection</button>
+    <button class="secondary" onclick="loadWorkspaces()">Load Workspaces</button>
+</div>
+
+<div class="card">
+    <h2>Workspace Selection</h2>
+    <label>Select Workspace</label>
+    <select id="workspaceSelect">
+        <option value="">Load your workspaces first</option>
+    </select>
+    <button onclick="listProjects()">List Projects</button>
+</div>
+
+<div class="card">
+    <h2>Create Project</h2>
+
+    <label>Project Name</label>
+    <input id="projectName" placeholder="Example: Website Redesign">
+
+    <label>Description</label>
+    <textarea id="projectDescription"
+        placeholder="Describe your project..."></textarea>
+
+    <div class="grid">
+        <div>
+            <label>Priority</label>
+            <select id="projectPriority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Start Date</label>
+            <input id="startDate" type="date">
+        </div>
+
+        <div>
+            <label>Due Date</label>
+            <input id="dueDate" type="date">
+        </div>
+    </div>
+
+    <button onclick="createProject()">Create Project</button>
+</div>
+
+<div class="card">
+    <h2>Project List</h2>
+    <div id="projectList">No projects loaded yet.</div>
+</div>
+
+<div class="card">
+    <h2>Get Project Details</h2>
+
+    <label>Project ID</label>
+    <input id="projectId" placeholder="Paste project ID">
+
+    <button onclick="getProject()">Get Project</button>
+</div>
+
+<div class="card">
+    <h2>Update Project</h2>
+
+    <label>New Project Name</label>
+    <input id="updateName" placeholder="Updated project name">
+
+    <label>Description</label>
+    <textarea id="updateDescription"
+        placeholder="Updated description"></textarea>
+
+    <div class="grid">
+        <div>
+            <label>Status</label>
+            <select id="updateStatus">
+                <option value="Active">Active</option>
+                <option value="Completed">Completed</option>
+                <option value="Archived">Archived</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Priority</label>
+            <select id="updatePriority">
+                <option>Low</option>
+                <option selected>Medium</option>
+                <option>High</option>
+            </select>
+        </div>
+    </div>
+
+    <button onclick="updateProject()">Update Project</button>
+</div>
+
+<div class="card">
+    <h2>Delete Project</h2>
+    <p>Enter the project ID above and delete the selected project.</p>
+    <button class="danger" onclick="deleteProject()">Delete Project</button>
+</div>
+
+<div class="card">
+    <h2>API Response</h2>
+    <div id="resultStatus" class="status">Waiting for API request...</div>
+    <pre id="result">Your API responses will appear here.</pre>
+</div>
+
+</div>
+
+<script>
+const API = "http://localhost:5000/api";
+
+let currentProjects = [];
+
+function getToken() {
+    return localStorage.getItem("token");
+}
+
+function showResult(data, status, success) {
+    const statusBox = document.getElementById("resultStatus");
+
+    statusBox.textContent = status;
+    statusBox.className = "status " +
+        (success ? "success" : "error");
+
+    document.getElementById("result").textContent =
+        JSON.stringify(data, null, 2);
+}
+
+async function apiRequest(url, options = {}) {
+    const token = getToken();
+
+    if (!token) {
+        throw new Error("Please log in first.");
+    }
+
+    const response = await fetch(API + url, {
+        ...options,
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+            ...options.headers
+        }
+    });
+
+    const data = await response.json();
+
+    showResult(
+        data,
+        `HTTP ${response.status} - ${response.statusText}`,
+        response.ok && data.success !== false
+    );
+
+    if (!response.ok) {
+        throw new Error(data.message || "API request failed.");
+    }
+
+    return data;
+}
+
+async function checkConnection() {
+    try {
+        const response = await fetch(API + "/health");
+        const data = await response.json();
+
+        document.getElementById("connectionStatus").textContent =
+            data.message + " | HTTP " + response.status;
+
+        if (!getToken()) {
+            document.getElementById("connectionStatus").textContent +=
+                " | Please log in.";
+        }
+
+    } catch (error) {
+        document.getElementById("connectionStatus").textContent =
+            "Backend connection failed: " + error.message;
+    }
+}
+
+async function loadWorkspaces() {
+    try {
+        const data = await apiRequest("/workspaces");
+
+        const select = document.getElementById("workspaceSelect");
+        select.innerHTML = "";
+
+        data.workspaces.forEach(workspace => {
+            const option = document.createElement("option");
+            option.value = workspace._id;
+            option.textContent = workspace.name;
+            select.appendChild(option);
+        });
+
+        showResult(data, "Workspaces loaded successfully", true);
+
+    } catch (error) {
+        showResult({ message: error.message }, error.message, false);
+    }
+}
+
+async function createProject() {
+    try {
+        const workspace = document.getElementById("workspaceSelect").value;
+        const name = document.getElementById("projectName").value.trim();
+
+        if (!workspace || !name) {
+            throw new Error("Select a workspace and enter project name.");
+        }
+
+        const startDate = document.getElementById("startDate").value;
+        const dueDate = document.getElementById("dueDate").value;
+
+        if (startDate && dueDate && dueDate < startDate) {
+            throw new Error("Due date cannot be before start date.");
+        }
+
+        const payload = {
+            name,
+            description: document.getElementById("projectDescription").value,
+            workspace,
+            priority: document.getElementById("projectPriority").value,
+            startDate: startDate || null,
+            dueDate: dueDate || null
+        };
+
+        const data = await apiRequest("/projects", {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+
+        document.getElementById("projectId").value = data.project._id;
+
+        await listProjects();
+
+    } catch (error) {
+        showResult({ message: error.message }, error.message, false);
+    }
+}
+
+async function listProjects() {
+    try {
+        const workspace = document.getElementById("workspaceSelect").value;
+
+        if (!workspace) {
+            throw new Error("Please select a workspace.");
+        }
+
+        const data = await apiRequest(
+            `/projects/workspace/${workspace}`
+        );
+
+        currentProjects = data.projects;
+
+        const list = document.getElementById("projectList");
+        list.innerHTML = "";
+
+        if (!currentProjects.length) {
+            list.textContent = "No projects found in this workspace.";
+            return;
+        }
+
+        currentProjects.forEach(project => {
+            const item = document.createElement("div");
+            item.className = "project-item";
+
+            const title = document.createElement("strong");
+            title.textContent = project.name;
+
+            const details = document.createElement("p");
+            details.textContent =
+                `Status: ${project.status} | Priority: ${project.priority}`;
+
+            const id = document.createElement("small");
+            id.textContent = "ID: " + project._id;
+
+            const selectButton = document.createElement("button");
+            selectButton.textContent = "Select";
+            selectButton.onclick = () => selectProject(project);
+
+            item.append(title, details, id, document.createElement("br"), selectButton);
+            list.appendChild(item);
+        });
+
+    } catch (error) {
+        showResult({ message: error.message }, error.message, false);
+    }
+}
+
+function selectProject(project) {
+    document.getElementById("projectId").value = project._id;
+    document.getElementById("updateName").value = project.name;
+    document.getElementById("updateDescription").value =
+        project.description || "";
+    document.getElementById("updateStatus").value = project.status;
+    document.getElementById("updatePriority").value = project.priority;
+
+    showResult(project, "Project selected", true);
+}
+
+async function getProject() {
+    try {
+        const id = document.getElementById("projectId").value.trim();
+
+        if (!id) throw new Error("Enter a project ID.");
+
+        const data = await apiRequest(`/projects/${id}`);
+
+        selectProject(data.project);
+
+    } catch (error) {
+        showResult({ message: error.message }, error.message, false);
+    }
+}
+
+async function updateProject() {
+    try {
+        const id = document.getElementById("projectId").value.trim();
+
+        if (!id) throw new Error("Select a project first.");
+
+        const payload = {
+            name: document.getElementById("updateName").value.trim(),
+            description: document.getElementById("updateDescription").value,
+            status: document.getElementById("updateStatus").value,
+            priority: document.getElementById("updatePriority").value
+        };
+
+        if (!payload.name) throw new Error("Project name is required.");
+
+        const data = await apiRequest(`/projects/${id}`, {
+            method: "PUT",
+            body: JSON.stringify(payload)
+        });
+
+        await listProjects();
+
+    } catch (error) {
+        showResult({ message: error.message }, error.message, false);
+    }
+}
+
+async function deleteProject() {
+    const id = document.getElementById("projectId").value.trim();
+
+    if (!id) {
+        showResult({ message: "Select a project first." }, "Missing project ID", false);
+        return;
+    }
+
+    if (!confirm("Are you sure you want to permanently delete this project?")) {
+        return;
+    }
+
+    try {
+        const data = await apiRequest(`/projects/${id}`, {
+            method: "DELETE"
+        });
+
+        document.getElementById("projectId").value = "";
+        await listProjects();
+
+    } catch (error) {
+        showResult({ message: error.message }, error.message, false);
+    }
+}
+
+checkConnection();
+</script>
+</body>
+</html>

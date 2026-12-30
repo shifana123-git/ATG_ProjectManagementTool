@@ -1,0 +1,313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Projects | VELORA</title>
+
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/projects.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+<script src="http://localhost:5000/socket.io/socket.io.js" defer></script>
+
+<script src="js/projects.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">V</div>
+            <span>VELORA</span>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a class="nav-item" href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a class="nav-item" href="workspaces.html">
+                <i data-lucide="layers"></i>
+                Workspaces
+            </a>
+
+            <a class="nav-item active" href="projects.html">
+                <i data-lucide="folder-kanban"></i>
+                Projects
+            </a>
+<a class="nav-item" href="tasks.html">
+    <i data-lucide="list-checks"></i>
+    My Tasks
+</a>
+            <a class="nav-item" href="team.html">
+    <i data-lucide="users"></i>
+    <span>Team</span>
+</a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span class="tagline">
+                Work beautifully.<br>
+                Achieve more.
+            </span>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+                <button class="menu-toggle" id="menuToggle"
+                        aria-label="Toggle navigation">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <span class="breadcrumb">
+                    VELORA / Projects
+                </span>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="userAvatar">V</div>
+                <span id="userName">My account</span>
+
+                <button class="btn btn-secondary" id="logoutBtn">
+                    Logout
+                </button>
+            </div>
+
+        </header>
+
+        <section class="projects-body">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">PLAN. ORGANIZE. ACHIEVE.</p>
+
+                    <h1>Projects</h1>
+
+                    <p class="muted">
+                        Manage your projects and keep your work moving.
+                    </p>
+                </div>
+
+                <button class="btn btn-primary" id="openCreateModal">
+                    <i data-lucide="plus"></i>
+                    New Project
+                </button>
+
+            </div>
+
+            <section class="workspace-selector card">
+
+                <div>
+                    <label for="workspaceSelect">
+                        Select Workspace
+                    </label>
+
+                    <p class="muted">
+                        Choose a workspace to view its projects.
+                    </p>
+                </div>
+
+                <select id="workspaceSelect">
+                    <option value="">Loading workspaces...</option>
+                </select>
+
+            </section>
+
+            <div class="project-toolbar">
+
+                <div>
+                    <h2>All Projects</h2>
+                    <span id="projectCount" class="muted">
+                        0 projects
+                    </span>
+                </div>
+
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="search" id="projectSearch"
+                           placeholder="Search projects...">
+                </div>
+
+            </div>
+
+            <div id="projectGrid" class="project-grid"
+                 aria-live="polite">
+
+                <p class="muted">
+                    Select a workspace to load projects.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Create / Edit Project Modal -->
+
+<dialog id="projectModal" class="modal">
+
+    <form id="projectForm">
+
+        <div class="modal-header">
+
+            <div>
+                <p class="eyebrow">PROJECT DETAILS</p>
+                <h2 id="modalTitle">Create Project</h2>
+            </div>
+
+            <button type="button" class="icon-btn"
+                    id="closeModal" aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="projectName">Project Name</label>
+
+            <input type="text" id="projectName"
+                   placeholder="e.g. Website Development"
+                   maxlength="100" required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="projectDescription">Description</label>
+
+            <textarea id="projectDescription"
+                      placeholder="Describe your project..."
+                      rows="4" maxlength="1000"></textarea>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+
+                <label for="projectPriority">Priority</label>
+
+                <select id="projectPriority">
+                    <option value="Low">Low</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="High">High</option>
+                </select>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="projectStatus">Status</label>
+
+                <select id="projectStatus">
+                    <option value="Active">Active</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Archived">Archived</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="form-row">
+
+            <div class="form-group">
+                <label for="startDate">Start Date</label>
+                <input type="date" id="startDate">
+            </div>
+
+            <div class="form-group">
+                <label for="dueDate">Due Date</label>
+                <input type="date" id="dueDate">
+            </div>
+
+        </div>
+
+        <p id="formError" class="form-error" role="alert"></p>
+
+        <div class="modal-actions">
+
+            <button type="button" class="btn btn-secondary"
+                    id="cancelModal">
+                Cancel
+            </button>
+
+            <button type="submit" class="btn btn-primary"
+                    id="saveProjectBtn">
+                Create Project
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<div id="toast" class="toast" role="status"></div>
+<!-- Project Details Modal -->
+<dialog id="detailsModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="detailsName">Project Details</h2>
+            <button type="button" id="closeDetails" class="close-btn">
+                &times;
+            </button>
+        </div>
+
+        <div id="detailsContent"></div>
+         <!-- PROJECT KANBAN BOARD -->
+
+<section class="project-board-section"
+         aria-labelledby="projectBoardTitle">
+
+    <div class="project-board-heading">
+        <div>
+            <p class="eyebrow">PROJECT WORKFLOW</p>
+
+            <h3 id="projectBoardTitle">
+                Project Task Board
+            </h3>
+
+            <p class="muted">
+                Organize tasks and track project progress.
+            </p>
+        </div>
+    </div>
+
+    <div id="projectKanban"
+         class="project-kanban-board"
+         aria-live="polite">
+
+        <p class="muted">
+            Select a project to view its tasks.
+        </p>
+
+    </div>
+
+</section>
+    </div>
+</dialog>
+</body>
+</html>

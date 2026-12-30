@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | VELORA</title>
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <script src="js/auth.js" defer></script>
+</head>
+<body>
+    <main class="auth-layout">
+        <section class="auth-brand">
+            <div class="auth-logo">
+                <span class="logo-mark">V</span>
+                VELORA
+            </div>
+
+            <div class="brand-message">
+                <p class="auth-eyebrow">TEAM COLLABORATION</p>
+                <h1>One workspace.<br>Better teamwork.</h1>
+                <p>Plan projects, assign tasks and collaborate
+                    with your team.</p>
+            </div>
+
+            <p class="brand-footer">Work beautifully. Achieve more.</p>
+        </section>
+
+        <section class="auth-content">
+            <div class="auth-form-wrap">
+                <div class="mobile-logo">VELORA</div>
+                <p class="auth-eyebrow">GET STARTED</p>
+                <h2>Create your account</h2>
+                <p class="auth-subtitle">Join VELORA and start collaborating.</p>
+
+                <form id="authForm" data-mode="register">
+                    <label for="name">Full name</label>
+                    <input id="name" type="text"
+                        autocomplete="name" placeholder="Your full name" required>
+
+                    <label for="email">Email address</label>
+                    <input id="email" type="email"
+                        autocomplete="email"
+                        placeholder="you@example.com" required>
+
+                    <label for="password">Password</label>
+                    <input id="password" type="password"
+                        autocomplete="new-password"
+                        placeholder="Create a password" required>
+
+                    <p id="authError" class="auth-error" role="alert"></p>
+
+                    <button class="btn btn-primary auth-submit"
+                        type="submit">Create account</button>
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account? <a href="login.html">Log in</a>
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

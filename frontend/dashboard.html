@@ -1,0 +1,224 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | VELORA</title>
+
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-mark">V</div>
+                <span>VELORA</span>
+            </div>
+
+            <p class="nav-label">MAIN MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <button class="nav-item active">
+                    <i data-lucide="layout-dashboard"></i>
+                    Dashboard
+                </button>
+
+                <a class="nav-item" href="workspaces.html">
+                    <i data-lucide="layers"></i>
+                    Workspaces
+                </a>
+
+                <a class="nav-item" href="projects.html">
+                    <i data-lucide="folder-kanban"></i>
+                    Projects
+                </a>
+
+                <a class="nav-item" href="tasks.html">
+                    <i data-lucide="list-checks"></i>
+                    My Tasks
+                </a>
+
+                <a class="nav-item" href="team.html">
+    <i data-lucide="users"></i>
+    <span>Team</span>
+</a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <span class="tagline">
+                    Work beautifully.<br>
+                    Achieve more.
+                </span>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Toggle navigation"
+                        aria-expanded="false"
+                    >
+                        <i data-lucide="menu"></i>
+                    </button>
+
+                    <span class="breadcrumb">
+                        Workspace / Dashboard
+                    </span>
+
+                </div>
+
+                <div class="profile">
+
+                    <div class="avatar" id="userAvatar">V</div>
+
+                    <span id="userName">My account</span>
+
+                    <button
+                        class="btn btn-secondary"
+                        id="logoutBtn"
+                    >
+                        Logout
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- Dashboard Body -->
+            <section class="dashboard-body">
+
+                <!-- Welcome -->
+                <div class="welcome">
+
+                    <div>
+                        <p class="eyebrow">WORKSPACE OVERVIEW</p>
+
+                        <h1>Dashboard</h1>
+
+                        <p class="muted">
+                            Your projects, tasks and team activity at a glance.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats-grid">
+
+                    <article class="card stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="layers"></i>
+                        </div>
+                        <p class="stat-label">Workspaces</p>
+                        <h2 id="workspaceStat" aria-live="polite">—</h2>
+                    </article>
+
+                    <article class="card stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="folder-kanban"></i>
+                        </div>
+                        <p class="stat-label">Projects</p>
+                        <h2 id="projectStat" aria-live="polite">—</h2>
+                    </article>
+
+                    <article class="card stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="list-checks"></i>
+                        </div>
+                        <p class="stat-label">Total Tasks</p>
+                        <h2 id="totalTaskStat" aria-live="polite">—</h2>
+                    </article>
+
+                    <article class="card stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="clock"></i>
+                        </div>
+                        <p class="stat-label">Open Tasks</p>
+                        <h2 id="openTaskStat" aria-live="polite">—</h2>
+                    </article>
+
+                    <article class="card stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="check-circle"></i>
+                        </div>
+                        <p class="stat-label">Completed Tasks</p>
+                        <h2 id="completedTaskStat" aria-live="polite">—</h2>
+                    </article>
+
+                    <article class="card stat-card">
+                        <div class="stat-icon">
+                            <i data-lucide="users"></i>
+                        </div>
+                        <p class="stat-label">Team Members</p>
+                        <h2 id="teamMemberStat" aria-live="polite">—</h2>
+                    </article>
+
+                </div>
+
+                <!-- Recent Projects -->
+                <section class="card projects-panel">
+
+                    <div class="panel-heading">
+                        <h2>Recent Projects</h2>
+                    </div>
+
+                    <div
+                        id="recentProjectsList"
+                        class="recent-projects-list"
+                    >
+                        <div class="empty-state">
+                            <p class="muted">Loading recent projects...</p>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Recent Tasks -->
+                <section class="card projects-panel recent-tasks-panel">
+
+                    <div class="panel-heading">
+                        <h2>Recent Tasks</h2>
+                    </div>
+
+                    <div
+                        id="recentTasksList"
+                        class="recent-projects-list"
+                    >
+                        <div class="empty-state">
+                            <p class="muted">Loading recent tasks...</p>
+                        </div>
+                    </div>
+
+                </section>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
+```

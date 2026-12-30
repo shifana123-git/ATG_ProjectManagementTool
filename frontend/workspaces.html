@@ -1,0 +1,311 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Workspaces | VELORA</title>
+
+    <link rel="stylesheet" href="css/design-system.css">
+    <link rel="stylesheet" href="css/workspaces.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="js/workspaces.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="brand">
+            <div class="brand-mark">V</div>
+            <span>VELORA</span>
+        </div>
+
+        <p class="nav-label">MAIN MENU</p>
+
+        <nav class="sidebar-nav">
+
+            <a class="nav-item" href="dashboard.html">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <a class="nav-item active" href="workspaces.html">
+                <i data-lucide="layers"></i>
+                Workspaces
+            </a>
+
+            <a class="nav-item" href="projects.html">
+                <i data-lucide="folder-kanban"></i>
+                Projects
+            </a>
+
+            <a class="nav-item" href="tasks.html">
+                <i data-lucide="list-checks"></i>
+                My Tasks
+            </a>
+<a class="nav-item" href="team.html">
+    <i data-lucide="users"></i>
+    <span>Team</span>
+</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <span>Work beautifully.<br>Achieve more.</span>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="topbar-left">
+
+                <button id="menuToggle"
+                        class="icon-btn"
+                        aria-label="Toggle sidebar">
+                    <i data-lucide="menu"></i>
+                </button>
+
+                <span class="breadcrumb">
+                    VELORA / Workspaces
+                </span>
+
+            </div>
+
+            <div class="profile">
+                <div class="avatar">V</div>
+                <span>My account</span>
+            </div>
+
+        </header>
+
+        <section class="workspace-body">
+
+            <div class="page-heading">
+
+                <div>
+                    <p class="eyebrow">
+                        YOUR COLLABORATION SPACE
+                    </p>
+
+                    <h1>Workspaces</h1>
+
+                    <p class="muted">
+                        Organize your teams, projects and shared work.
+                    </p>
+                </div>
+
+                <button class="btn btn-primary" id="openModal">
+                    <i data-lucide="plus"></i>
+                    Create Workspace
+                </button>
+
+            </div>
+
+            <div class="section-heading">
+
+                <h2>My Workspaces</h2>
+
+                <span id="workspaceCount" class="count-badge">
+                    —
+                </span>
+
+            </div>
+
+            <div id="workspaceGrid"
+                 class="workspace-grid"
+                 aria-live="polite">
+
+                <p class="muted">Loading workspaces...</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- CREATE WORKSPACE MODAL -->
+<dialog id="workspaceModal" class="modal">
+
+    <form id="workspaceForm">
+
+        <div class="modal-header">
+
+            <div class="modal-icon">
+                <i data-lucide="layers"></i>
+            </div>
+
+            <button type="button"
+                    class="icon-btn"
+                    id="closeModal"
+                    aria-label="Close">
+                <i data-lucide="x"></i>
+            </button>
+
+        </div>
+
+        <h2>Create Workspace</h2>
+
+        <p class="muted">
+            Create a shared space for your team.
+        </p>
+
+        <div class="form-group">
+
+            <label for="workspaceName">
+                Workspace name
+            </label>
+
+            <input
+                id="workspaceName"
+                type="text"
+                placeholder="e.g. Product Development"
+                maxlength="80"
+                minlength="2"
+                required
+            >
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="workspaceDescription">
+                Description
+            </label>
+
+            <textarea
+                id="workspaceDescription"
+                placeholder="What is this workspace for?"
+                rows="4"
+                maxlength="500"
+            ></textarea>
+
+        </div>
+
+        <p id="formError"
+           class="form-error"
+           role="alert"></p>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    id="cancelModal">
+                Cancel
+            </button>
+
+            <button type="submit"
+                    class="btn btn-primary"
+                    id="createButton">
+                Create Workspace
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+<!-- WORKSPACE DETAILS MODAL -->
+<dialog id="workspaceDetailsModal" class="modal">
+
+    <div class="modal-header">
+
+        <div class="modal-icon">
+            <i data-lucide="layers"></i>
+        </div>
+
+        <button type="button"
+                class="icon-btn"
+                id="closeWorkspaceDetails"
+                aria-label="Close workspace details">
+            <i data-lucide="x"></i>
+        </button>
+
+    </div>
+
+    <h2 id="detailWorkspaceName">
+        Workspace Details
+    </h2>
+
+    <p id="detailWorkspaceDescription" class="muted">
+        Loading workspace...
+    </p>
+
+    <div class="section-heading" style="margin-top:25px;">
+
+        <h3>Workspace Members</h3>
+
+        <span id="detailMemberCount" class="count-badge">
+            0
+        </span>
+
+    </div>
+
+    <div id="detailMembers" class="workspace-members">
+    </div>
+    <!-- ADD WORKSPACE MEMBER -->
+<div class="add-member-section">
+
+    <h3>Add Team Member</h3>
+
+    <form id="addMemberForm">
+
+        <div class="form-group">
+            <label for="memberEmail">Member Email</label>
+
+            <input
+                type="email"
+                id="memberEmail"
+                placeholder="Enter registered email"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="memberRole">Member Role</label>
+
+            <select id="memberRole">
+                <option value="Member">Member</option>
+                <option value="Admin">Admin</option>
+            </select>
+        </div>
+
+        <p id="memberError" class="form-error"></p>
+
+        <button type="submit" class="btn btn-primary" id="addMemberButton">
+            Add Member
+        </button>
+
+    </form>
+
+</div>
+
+    <div class="modal-actions">
+
+        <button type="button"
+                class="btn btn-secondary"
+                id="closeWorkspaceDetailsButton">
+            Close
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- TOAST -->
+<div id="toast" class="toast" role="status"></div>
+
+</body>
+</html>
