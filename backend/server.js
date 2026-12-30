@@ -38,12 +38,14 @@ const allowedOrigins = [
     process.env.CLIENT_URL || "",
     ...(process.env.FRONTEND_URL || "").split(","),
 
-    ...(process.env.NODE_ENV !== "production"
-        ? [
-            "http://localhost:5500",
-            "http://127.0.0.1:5500"
-        ]
-        : [])
+ ...(process.env.NODE_ENV !== "production"
+    ? [
+        "http://localhost:5500",
+        "http://127.0.0.1:5500",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000"
+    ]
+    : [])
 ]
     .map(origin => origin.trim())
     .filter(Boolean);
